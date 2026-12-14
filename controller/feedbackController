@@ -1,0 +1,29 @@
+const Feedback = require("../models/feedbackModel");
+
+// Save customer feedback
+async function createFeedback(req, res, next) {
+    try {
+        const feedback = req.body;
+
+        if (!feedback.name || !feedback.message) {
+            return res.status(400).json({ message: "Name and feedback are required" });
+        }
+
+        const newFeedback = await Feedback.create(feedback);
+        res.status(201).json(newFeedback);
+    } catch (error) {
+        next(error);
+    }
+}
+
+// Get all customer feedback for admin
+async function getFeedback(req, res, next) {
+    try {
+        const feedback = await Feedback.findAll();
+        res.json(feedback);
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = { createFeedback, getFeedback };

@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penhaligon's | Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f8f6f2] text-[#380202]">
+
+    <!-- Header -->
+    <header class="bg-[#380202] text-white px-8 py-5 flex justify-between items-center">
+        <h1 class="text-2xl font-serif">Penhaligon's</h1>
+        <span class="text-sm tracking-widest">ADMIN PORTAL</span>
+    </header>
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+        <aside class="bg-white w-64 p-6 shadow-md hidden md:block">
+            <h2 class="text-lg font-serif mb-8">Dashboard</h2>
+
+            <nav class="space-y-4">
+                <a href="#products" class="block hover:text-[#b39a72]">Manage Products</a>
+                <a href="#addProduct" class="block hover:text-[#b39a72]">Add Product</a>
+                <a href="#feedback" class="block hover:text-[#b39a72]">Customer Feedback</a>
+                <a href="index.html" class="block hover:text-[#b39a72]">View Website</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10">
+
+            <h2 class="text-3xl font-serif mb-2">Welcome, Admin</h2>
+            <p class="text-gray-600 mb-8">Manage your perfume collection and customer feedback.</p>
+
+            <!-- Dashboard Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+                <div class="bg-white p-6 shadow-sm border-t-4 border-[#b39a72]">
+                    <h3 class="text-gray-500">Total Products</h3>
+                    <p class="text-3xl font-serif mt-3">—</p>
+                </div>
+
+                <div class="bg-white p-6 shadow-sm border-t-4 border-[#b39a72]">
+                    <h3 class="text-gray-500">Customer Feedback</h3>
+                    <p class="text-3xl font-serif mt-3">—</p>
+                </div>
+
+                <div class="bg-white p-6 shadow-sm border-t-4 border-[#b39a72]">
+                    <h3 class="text-gray-500">Store Status</h3>
+                    <p class="text-xl mt-3">Active</p>
+                </div>
+
+            </div>
+
+            <!-- Manage Products -->
+            <section id="products" class="bg-white p-6 shadow-sm mb-10">
+
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-serif">Manage Products</h2>
+                    <a href="#addProduct"
+                       class="bg-[#380202] text-white px-5 py-2 hover:bg-[#5a0909]">
+                        Add Product
+                    </a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="border-b bg-[#f8f6f2]">
+                            <tr>
+                                <th class="p-3">Product</th>
+                                <th class="p-3">Category</th>
+                                <th class="p-3">Price</th>
+                                <th class="p-3">Stock</th>
+                                <th class="p-3">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="p-6 text-center text-gray-500">
+                                    Products will appear here after database connection.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Add Product Form -->
+            <section id="addProduct" class="bg-white p-6 shadow-sm mb-10">
+
+                <h2 class="text-2xl font-serif mb-6">Add New Product</h2>
+
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <input type="text" placeholder="Perfume Name"
+                           class="border p-3 outline-none focus:border-[#b39a72]">
+
+                    <input type="text" placeholder="Category"
+                           class="border p-3 outline-none focus:border-[#b39a72]">
+
+                    <input type="number" placeholder="Price"
+                           class="border p-3 outline-none focus:border-[#b39a72]">
+
+                    <input type="number" placeholder="Stock Quantity"
+                           class="border p-3 outline-none focus:border-[#b39a72]">
+
+                    <input type="text" placeholder="Image URL"
+                           class="border p-3 outline-none focus:border-[#b39a72] md:col-span-2">
+
+                    <textarea placeholder="Product Description"
+                              class="border p-3 outline-none focus:border-[#b39a72] md:col-span-2"
+                              rows="4"></textarea>
+
+                    <button type="button"
+                            class="bg-[#380202] text-white py-3 hover:bg-[#5a0909] md:col-span-2">
+                        Save Product
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Customer Feedback -->
+            <section id="feedback" class="bg-white p-6 shadow-sm">
+
+                <h2 class="text-2xl font-serif mb-6">Customer Feedback</h2>
+
+                <div class="border-b p-4 text-gray-500">
+                    Customer feedback will appear here after database connection.
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#380202] text-white text-center p-4">
+        <p class="text-sm">Penhaligon's Admin Portal</p>
+    </footer>
+
+</body>
+</html>

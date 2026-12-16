@@ -4,89 +4,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Details | Penhaligon's</title>
+
+    <title>Perfume Details | Penhaligon's</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#380202',
+                        cream: '#f8f6f2',
+                        gold: '#b39a72'
+                    },
+                    fontFamily: {
+                        elegant: ['Georgia', 'Times New Roman', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
-<body class="bg-white">
+<body class="bg-white text-gray-900 font-elegant">
 
-<header class="site-header">
-    <a href="Home.html" class="logo">
-        <img src="logo.jpg" alt="Penhaligon's">
-    </a>
+<!-- HEADER -->
+<header class="border-b border-burgundy bg-white">
+    <div class="h-20 px-8 flex items-center justify-between">
 
-    <nav class="main-nav">
-        <a href="Home.html">FRAGRANCE</a>
-        <a href="Home.html">BATH & BODY</a>
-        <a href="Home.html">HOME</a>
-        <a href="Home.html">GIFTS</a>
-        <a href="contact.html">ABOUT PENHALIGON'S</a>
-    </nav>
+        <a href="/index.html"
+           class="text-3xl tracking-widest text-burgundy">
+            PENHALIGON'S
+        </a>
 
-    <div class="header-icons">
-        <button>PAK | EN</button>
-        <a href="bag.html"><button>🛍</button></a>
+        <nav class="flex gap-6 text-sm tracking-widest">
+            <a href="/index.html" class="hover:text-burgundy">
+                STORE
+            </a>
+
+            <a href="/bag.html" class="hover:text-burgundy">
+                MY BAG
+            </a>
+        </nav>
+
     </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-6 py-20">
+<!-- BREADCRUMB -->
+<div class="px-8 py-6 text-sm text-gray-500">
+    <a href="/index.html" class="hover:text-burgundy">
+        Home
+    </a>
+    /
+    <span>Perfume Details</span>
+</div>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<!-- PRODUCT DETAILS -->
+<section class="max-w-6xl mx-auto px-8 py-12">
 
-        <div class="h-[600px] bg-gray-50 flex items-center justify-center">
-            <img src="img01.jpg"
-                 alt="The Manoeuvres of the Baroness"
-                 class="w-4/5 h-5/6 object-contain">
-        </div>
+    <div id="productDetails"
+         class="grid grid-cols-1 md:grid-cols-2 gap-16">
 
-        <div>
-            <h1 class="text-3xl md:text-4xl text-[#061d35] mb-5">
-                THE MANOEUVRES OF THE BARONESS
-            </h1>
+        <p class="text-center col-span-full text-gray-500">
+            Loading perfume details...
+        </p>
 
-            <p class="text-sm text-gray-500 mb-6">
-                EAU DE PARFUM
-            </p>
+    </div>
 
-            <p class="text-gray-600 leading-8 mb-8">
-                Behind a smile of Chantilly and a rumour of
-                orange blossom, the Baroness reveals an
-                intriguing and sophisticated character.
-                A distinctive fragrance created for those
-                who enjoy something truly memorable.
-            </p>
+</section>
 
-            <p class="text-lg mb-8">
-                £245 &nbsp;&nbsp; 75ml
-            </p>
+<!-- FOOTER -->
+<footer class="bg-burgundy text-white text-center py-10">
+    <p class="tracking-[4px] text-xl">PENHALIGON'S</p>
+    <p class="text-xs mt-4">Fine Fragrance Since 1870</p>
+</footer>
 
-            <p class="text-sm mb-3">SIZE</p>
+<!-- CART SCRIPT -->
+<script src="/js/cart.js"></script>
 
-            <div class="border border-black p-4 w-36 text-center mb-8">
-                75ml
-            </div>
+<!-- PRODUCT DETAILS SCRIPT -->
+<script>
+    const productDetails = document.getElementById("productDetails");
 
-            <a href="bag.html"
-               class="block w-full bg-[#061d35] text-white text-center py-5 text-sm tracking-widest hover:bg-[#380202]">
-                ADD TO BAG
-            </a>
+    // Get perfume ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
 
-            <div class="flex gap-8 mt-6 text-sm">
-                <a href="Home.html" class="border-b border-black pb-1">
-                    CONTINUE SHOPPING
-                </a>
+    // Fetch selected perfume from MongoDB
+    async function loadProduct() {
+        try {
+            if (!productId) {
+                productDetails.innerHTML = `
+                    <p class="text-red-700">
+                        No perfume selected.
+                    </p>
+                `;
+                return;
+            }
 
-                <a href="bag.html" class="border-b border-black pb-1">
-                    VIEW BAG
-                </a>
-            </div>
-        </div>
+            const response = await fetch("/api/products/" + productId);
 
-    </section>
+            if (!response.ok) {
+                throw new Error("Perfume not found");
+            }
 
-</main>
+            const product = await response.json();
+
+            productDetails.innerHTML = `
+                <!-- PERFUME IMAGE -->
+                <div class="bg-cream min-h-[450px]
+                            flex items-center justify-center p-10">
+
+                    ${
+                        product.image
+                        ? `<img src="${product.image}"
+                                alt="${product.name}"
+                                class="max-h-[450px] w-full object-contain">`
+                        : `<p class="text-2xl text-burgundy">
+                                Perfume Image
+                           </p>`
+                    }
+
+                </div>
+
+                <!-- PERFUME INFORMATION -->
+                <div class="flex flex-col justify-center">
+
+                    <p class="text-xs tracking-[4px] text-gold mb-5">
+                        PENHALIGON'S FRAGRANCE
+                    </p>
+
+                    <h1 class="text-4xl text-burgundy mb-5">
+                        ${product.name}
+                    </h1>
+
+                    <p class="text-gray-500 mb-5">
+                        Category: ${product.category || "Fragrance"}
+                    </p>
+
+                    <p class="text-lg leading-relaxed mb-6">
+                        ${product.description || "Discover this fine fragrance from Penhaligon's."}
+                    </p>
+
+                    <div class="border-t border-gray-200 py-5 space-y-3">
+
+                        <p>
+                            <span class="font-bold">Size:</span>
+                            ${product.size || "Not specified"}
+                        </p>
+
+                        <p>
+                            <span class="font-bold">Price:</span>
+                            Rs. ${product.price}
+                        </p>
+
+                        <p>
+                            <span class="font-bold">Available Stock:</span>
+                            ${product.stock}
+                        </p>
+
+                    </div>
+
+                    ${
+                        Number(product.stock) > 0
+                        ? `<button
+                                class="addToCartButton bg-burgundy text-white
+                                       px-10 py-4 mt-5 tracking-widest
+                                       hover:bg-[#541b1b] transition"
+                                data-id="${product._id}">
+                                ADD TO BAG
+                           </button>`
+                        : `<p class="text-red-700 font-bold mt-5">
+                                OUT OF STOCK
+                           </p>`
+                    }
+
+                    <a href="/index.html"
+                       class="mt-8 border-b border-gray-900 pb-2
+                              w-fit text-sm tracking-widest
+                              hover:text-burgundy">
+                        CONTINUE SHOPPING
+                    </a>
+
+                </div>
+            `;
+
+        } catch (error) {
+            console.log("Error loading perfume:", error);
+
+            productDetails.innerHTML = `
+                <p class="text-red-700 col-span-full text-center">
+                    Unable to load perfume details.
+                </p>
+            `;
+        }
+    }
+
+    loadProduct();
+</script>
 
 </body>
 </html>

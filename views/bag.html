@@ -4,149 +4,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Bag | Penhaligon's</title>
+
+    <title>My Bag | Penhaligon's</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#380202',
+                        cream: '#f8f6f2',
+                        gold: '#b39a72'
+                    },
+                    fontFamily: {
+                        elegant: ['Georgia', 'Times New Roman', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
 </head>
 
-<body class="bg-white">
+<body class="bg-white text-gray-900 font-elegant">
 
-<header class="site-header">
-    <a href="Home.html" class="logo">
-        <img src="logo.jpg" alt="Penhaligon's">
-    </a>
+<!-- HEADER -->
+<header class="border-b border-burgundy">
+    <div class="h-20 px-8 flex items-center justify-between">
 
-    <nav class="main-nav">
-        <a href="Home.html">FRAGRANCE</a>
-        <a href="Home.html">BATH & BODY</a>
-        <a href="Home.html">HOME</a>
-        <a href="Home.html">GIFTS</a>
-        <a href="contact.html">ABOUT PENHALIGON'S</a>
-    </nav>
+        <a href="/index.html"
+           class="text-3xl tracking-widest text-burgundy">
+            PENHALIGON'S
+        </a>
 
-    <div class="header-icons">
-        <button>PAK | EN</button>
-        <a href="bag.html"><button>🛍</button></a>
+        <a href="/index.html"
+           class="text-sm tracking-widest hover:text-burgundy">
+            CONTINUE SHOPPING
+        </a>
+
     </div>
 </header>
 
-<main class="max-w-6xl mx-auto px-6 py-20">
+<!-- BAG -->
+<section class="max-w-6xl mx-auto px-8 py-16">
 
-    <h1 class="text-4xl text-center text-[#061d35] mb-16">
-        YOUR BAG
+    <h1 class="text-4xl text-burgundy mb-12">
+        MY BAG
     </h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
 
-        <section class="md:col-span-2 border-t border-gray-300 pt-8">
+        <!-- CART ITEMS -->
+        <div class="lg:col-span-2">
 
-            <h2 class="text-2xl mb-6">
-                SHOPPING BAG
-            </h2>
+            <div id="bagItems" class="space-y-8">
 
-            <div class="border border-gray-200 p-12 md:p-16 text-center">
-
-                <h3 class="text-2xl mb-4">
-                    Your bag is currently empty
-                </h3>
-
-                <p class="text-sm text-gray-600 leading-7 mb-8">
-                    Discover our collection of distinctive
-                    fragrances and find something exceptional.
+                <p class="text-gray-500">
+                    Loading your bag...
                 </p>
-
-                <a href="Home.html"
-                   class="inline-block bg-[#061d35] text-white px-10 py-4 text-sm tracking-widest">
-                    CONTINUE SHOPPING
-                </a>
 
             </div>
 
-        </section>
+        </div>
 
-        <section class="border border-gray-200 p-8">
+        <!-- ORDER SUMMARY -->
+        <div class="bg-cream p-8 h-fit">
 
-            <h2 class="text-2xl mb-6">
+            <h2 class="text-2xl text-burgundy mb-8">
                 ORDER SUMMARY
             </h2>
 
-            <p class="text-sm text-gray-600 leading-7 mb-6">
-                Your order summary will appear here when
-                products are added to your bag.
-            </p>
-
-            <div class="flex justify-between border-b py-4 text-sm">
-                <span>SUBTOTAL</span>
-                <span>£0.00</span>
+            <div class="flex justify-between mb-5">
+                <span>Items Total</span>
+                <span id="bagSubtotal">Rs. 0</span>
             </div>
 
-            <div class="flex justify-between border-b py-4 text-sm">
-                <span>DELIVERY</span>
-                <span>FREE</span>
+            <div class="flex justify-between mb-5">
+                <span>Delivery</span>
+                <span>Calculated later</span>
             </div>
 
-            <div class="flex justify-between py-4 text-lg">
-                <span>TOTAL</span>
-                <span>£0.00</span>
+            <div class="border-t border-gray-300 pt-5
+                        flex justify-between text-lg font-bold">
+
+                <span>Total</span>
+                <span id="bagTotal">Rs. 0</span>
+
             </div>
 
-            <button class="w-full bg-[#061d35] text-white py-4 mt-6 text-sm tracking-widest">
+            <button id="checkoutButton"
+                    class="w-full bg-burgundy text-white py-4
+                           mt-8 tracking-widest hover:bg-[#541b1b]">
+
                 PROCEED TO CHECKOUT
+
             </button>
 
-        </section>
+            <p id="bagMessage" class="text-sm mt-4 text-center"></p>
+
+        </div>
 
     </div>
 
-    <section class="max-w-2xl mx-auto mt-16">
+</section>
 
-        <h2 class="text-3xl text-center mb-10">
-            CHECKOUT
-        </h2>
+<!-- FOOTER -->
+<footer class="bg-burgundy text-white text-center py-10">
+    <p class="tracking-[4px] text-xl">PENHALIGON'S</p>
+    <p class="text-xs mt-4">Fine Fragrance Since 1870</p>
+</footer>
 
-        <div class="mb-6">
-            <label class="block text-sm mb-2">FULL NAME</label>
-            <input type="text" placeholder="Your full name"
-                   class="w-full border border-gray-400 p-3">
-        </div>
-
-        <div class="mb-6">
-            <label class="block text-sm mb-2">EMAIL</label>
-            <input type="email" placeholder="Your email"
-                   class="w-full border border-gray-400 p-3">
-        </div>
-
-        <div class="mb-6">
-            <label class="block text-sm mb-2">ADDRESS</label>
-            <input type="text" placeholder="Delivery address"
-                   class="w-full border border-gray-400 p-3">
-        </div>
-
-        <div class="mb-6">
-            <label class="block text-sm mb-2">CITY</label>
-            <input type="text" placeholder="City"
-                   class="w-full border border-gray-400 p-3">
-        </div>
-
-        <div class="mb-6">
-            <label class="block text-sm mb-2">POSTCODE</label>
-            <input type="text" placeholder="Postcode"
-                   class="w-full border border-gray-400 p-3">
-        </div>
-
-        <button class="w-full bg-[#061d35] text-white py-4 tracking-widest">
-            PLACE ORDER
-        </button>
-
-    </section>
-
-    <a href="Home.html"
-       class="block w-fit mx-auto mt-14 border-b border-black pb-1 text-sm">
-        RETURN TO HOMEPAGE
-    </a>
-
-</main>
+<script src="/js/cart.js"></script>
 
 </body>
 </html>

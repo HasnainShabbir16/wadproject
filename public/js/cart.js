@@ -1,4 +1,4 @@
-
+﻿
 const CART_KEY = "penhaligonsCart";
 
 // Get cart from localStorage

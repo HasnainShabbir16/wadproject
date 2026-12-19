@@ -1,7 +1,13 @@
-
+﻿
 const productForm = document.getElementById("productForm");
 const productList = document.getElementById("productList");
 const message = document.getElementById("message");
+
+function escapeHtml(value) {
+    const element = document.createElement("span");
+    element.textContent = value == null ? "" : String(value);
+    return element.innerHTML;
+}
 
 // Fetch and display all perfumes
 async function loadProducts() {
@@ -26,6 +32,29 @@ async function loadProducts() {
             </tr>
         `;
     });
+}
+
+async function loadFeedback() {
+    const feedbackList = document.getElementById("feedbackList");
+    if (!feedbackList) return;
+
+    try {
+        const response = await fetch("/api/feedback");
+        const feedback = await response.json();
+        if (!response.ok) throw new Error(feedback.message || "Unable to load feedback.");
+
+        feedbackList.innerHTML = feedback.length === 0
+            ? "No feedback has been submitted."
+            : feedback.map(item => `
+                <article class="border-b border-gray-200 py-4">
+                    <strong>${escapeHtml(item.name)}</strong>
+                    ${item.email ? `<p class="text-xs text-gray-500">${escapeHtml(item.email)}</p>` : ""}
+                    <p class="mt-2">${escapeHtml(item.message)}</p>
+                </article>
+            `).join("");
+    } catch (error) {
+        feedbackList.textContent = error.message;
+    }
 }
 
 // Add a new perfume
@@ -72,3 +101,4 @@ async function deleteProduct(id) {
 
 // Load products when page opens
 loadProducts();
+loadFeedback();

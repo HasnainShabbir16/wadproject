@@ -1,4 +1,4 @@
-
+﻿
 const storeProducts = document.getElementById("storeProducts");
 
 // Load perfumes from MongoDB

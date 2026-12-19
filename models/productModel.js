@@ -1,43 +1,13 @@
-const { ObjectId } = require("mongodb");
-const { getDB } = require("./mongodb");
+const mongoose = require("mongoose");
 
-const collection = () => getDB().collection("products");
+const productSchema = new mongoose.Schema({
+    name: { type: String, required: true, trim: true, maxlength: 120 },
+    category: { type: String, required: true, trim: true, maxlength: 80 },
+    price: { type: Number, required: true, min: 0 },
+    stock: { type: Number, required: true, min: 0, default: 0 },
+    size: { type: String, trim: true, maxlength: 40, default: "" },
+    description: { type: String, trim: true, maxlength: 2000, default: "" },
+    image: { type: String, trim: true, default: "" }
+}, { timestamps: true });
 
-// Get all perfumes
-async function findAll() {
-    return collection().find().toArray();
-}
-
-// Get perfume by ID
-async function findById(id) {
-    return collection().findOne({ _id: new ObjectId(id) });
-}
-
-// Add a new perfume
-async function create(product) {
-    const result = await collection().insertOne(product);
-    return findById(result.insertedId.toString());
-}
-
-// Update perfume
-async function update(id, product) {
-    await collection().updateOne(
-        { _id: new ObjectId(id) },
-        { $set: product }
-    );
-
-    return findById(id);
-}
-
-// Delete perfume
-async function remove(id) {
-    return collection().deleteOne({ _id: new ObjectId(id) });
-}
-
-module.exports = {
-    findAll,
-    findById,
-    create,
-    update,
-    remove
-};
+module.exports = mongoose.model("Product", productSchema);

@@ -1,19 +1,22 @@
 
-const { MongoClient } = require("mongodb");
-require("dotenv").config();
-
-const client = new MongoClient(process.env.MONGODB_URI);
-
-let database;
+const mongoose = require("mongoose");
 
 async function connectDB() {
-    await client.connect();
-    database = client.db("penhaligons");
+    const uri = process.env.MONGODB_URI;
+
+    if (!uri) {
+        throw new Error("MONGODB_URI is not configured");
+    }
+
+    await mongoose.connect(uri, {
+        dbName: process.env.MONGODB_DB || "penhaligons"
+    });
+
     console.log("MongoDB Connected");
 }
 
-function getDB() {
-    return database;
+async function closeDB() {
+    await mongoose.connection.close();
 }
 
-module.exports = { connectDB, getDB };
+module.exports = { connectDB, closeDB };

@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,28 +56,31 @@
             <label class="text-3xl mx-1 cursor-pointer">☆</label>
         </div>
 
+        <form id="feedbackForm">
         <div class="mb-6">
             <label class="block text-sm mb-2">NAME</label>
-            <input type="text" placeholder="Your name"
+            <input name="name" type="text" placeholder="Your name" required
                    class="w-full border border-gray-400 p-3">
         </div>
 
         <div class="mb-6">
             <label class="block text-sm mb-2">EMAIL</label>
-            <input type="email" placeholder="Your email"
+            <input name="email" type="email" placeholder="Your email"
                    class="w-full border border-gray-400 p-3">
         </div>
 
         <div class="mb-6">
             <label class="block text-sm mb-2">YOUR COMMENTS</label>
-            <textarea placeholder="Tell us about your experience..."
+            <textarea name="message" placeholder="Tell us about your experience..." required
                       class="w-full h-40 border border-gray-400 p-3"></textarea>
         </div>
 
-        <button type="button"
+        <button type="submit"
                 class="block mx-auto bg-[#061d35] text-white px-12 py-4 tracking-widest hover:bg-[#380202]">
             SUBMIT FEEDBACK
         </button>
+        <p id="feedbackMessage" class="text-center mt-5"></p>
+        </form>
 
     </section>
 
@@ -89,4 +92,19 @@
 </main>
 
 </body>
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const result = await response.json();
+    document.getElementById("feedbackMessage").textContent =
+        response.ok ? "Thank you for your feedback." : (result.message || "Unable to submit feedback.");
+    if (response.ok) form.reset();
+});
+</script>
 </html>

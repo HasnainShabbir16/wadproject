@@ -1,22 +1,55 @@
 
 const multer = require("multer");
 const path = require("path");
+const mongoose = require("mongoose");
 const Product = require("../models/productModel");
 
-// Image upload setup
 const storage = multer.diskStorage({
-    destination: "public/uploads/",
+    destination: path.join(__dirname, "..", "public", "uploads"),
     filename: (req, file, cb) => {
-        cb(null, Date.now() + path.extname(file.originalname));
+        cb(null, Date.now() + "-" + file.originalname.replace(/[^a-zA-Z0-9_.-]/g, "-"));
     }
 });
 
-const upload = multer({ storage });
+const upload = multer({
+    storage,
+    limits: { fileSize: 5 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        cb(null, /^image\/(jpeg|png|webp|gif)$/.test(file.mimetype));
+    }
+});
+
+function validId(id) {
+    return mongoose.isValidObjectId(id);
+}
+
+function productData(body, file) {
+    const data = {
+        name: body.name?.trim(),
+        category: body.category?.trim(),
+        price: Number(body.price),
+        stock: Number(body.stock),
+        size: body.size?.trim() || "",
+        description: body.description?.trim() || ""
+    };
+
+    if (file) data.image = "/uploads/" + file.filename;
+    else if (body.image) data.image = body.image.trim();
+    return data;
+}
 
 // Get all perfumes
 async function getProducts(req, res, next) {
     try {
-        const products = await Product.findAll();
+        const filter = {};
+        if (req.query.category) filter.category = req.query.category;
+        const sort = req.query.sort === "priceAsc"
+            ? { price: 1 }
+            : req.query.sort === "priceDesc"
+                ? { price: -1 }
+                : { createdAt: -1 };
+
+        const products = await Product.find(filter).sort(sort);
         res.json(products);
     } catch (error) {
         next(error);
@@ -26,6 +59,10 @@ async function getProducts(req, res, next) {
 // Get perfume by ID
 async function getProduct(req, res, next) {
     try {
+        if (!validId(req.params.id)) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
         const product = await Product.findById(req.params.id);
 
         if (!product) {
@@ -41,12 +78,10 @@ async function getProduct(req, res, next) {
 // Add new perfume
 async function createProduct(req, res, next) {
     try {
-        const product = {
-            ...req.body,
-            image: req.file ? "/uploads/" + req.file.filename : req.body.image
-        };
+        const product = productData(req.body, req.file);
 
-        if (!product.name || !product.category || !product.price) {
+        if (!product.name || !product.category || !Number.isFinite(product.price) ||
+            product.price < 0 || !Number.isInteger(product.stock) || product.stock < 0) {
             return res.status(400).json({
                 message: "Required fields are missing"
             });
@@ -62,15 +97,25 @@ async function createProduct(req, res, next) {
 // Update perfume
 async function updateProduct(req, res, next) {
     try {
-        const product = {
-            ...req.body
-        };
-
-        if (req.file) {
-            product.image = "/uploads/" + req.file.filename;
+        if (!validId(req.params.id)) {
+            return res.status(404).json({ message: "Product not found" });
         }
 
-        const updatedProduct = await Product.update(req.params.id, product);
+        const product = productData(req.body, req.file);
+        Object.keys(product).forEach(key => {
+            if (product[key] === undefined) delete product[key];
+        });
+
+        const updatedProduct = await Product.findByIdAndUpdate(
+            req.params.id,
+            { $set: product },
+            { new: true, runValidators: true }
+        );
+
+        if (!updatedProduct) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
         res.json(updatedProduct);
     } catch (error) {
         next(error);
@@ -80,7 +125,15 @@ async function updateProduct(req, res, next) {
 // Delete perfume
 async function deleteProduct(req, res, next) {
     try {
-        await Product.remove(req.params.id);
+        if (!validId(req.params.id)) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
+        const deleted = await Product.findByIdAndDelete(req.params.id);
+        if (!deleted) {
+            return res.status(404).json({ message: "Product not found" });
+        }
+
         res.json({ message: "Product deleted successfully" });
     } catch (error) {
         next(error);

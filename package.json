@@ -4,8 +4,9 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "test": "node --check server.js && node --check controllers/productController.js && node --check controllers/feedbackController.js",
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +16,7 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongodb": "^7.10.0",
+    "mongoose": "^9.13.6",
     "multer": "^2.5.0"
   }
 }

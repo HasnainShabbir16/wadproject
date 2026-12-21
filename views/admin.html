@@ -246,11 +246,16 @@
 
 
                 <!-- Submit -->
-                <button type="submit"
+                <button id="submitButton" type="submit"
                         class="bg-[#380202] text-white p-3 hover:bg-[#5a0909] transition md:col-span-2">
 
                     Add Perfume to Collection
 
+                </button>
+
+                <button id="cancelEditButton" type="button"
+                        class="hidden border border-gray-300 p-3 hover:bg-gray-100 transition md:col-span-2">
+                    Cancel Editing
                 </button>
 
             </form>
@@ -307,7 +312,7 @@
 
                             <th class="p-4">Stock</th>
 
-                            <th class="p-4">Action</th>
+                            <th class="p-4">Actions</th>
 
                         </tr>
 

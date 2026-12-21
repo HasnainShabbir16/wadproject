@@ -1,9 +1,9 @@
-
 const express = require("express");
 const path = require("path");
 require("dotenv").config();
 const { connectDB } = require("./models/mongodb");
 const productRoutes = require("./routes/productRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
@@ -14,6 +14,7 @@ app.use(express.static(path.join(__dirname, "views")));
 
 // API routes
 app.use("/api", productRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use((req, res) => {
     res.status(404).sendFile(path.join(__dirname, "views", "404.html"));

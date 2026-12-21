@@ -2,6 +2,10 @@
 const productForm = document.getElementById("productForm");
 const productList = document.getElementById("productList");
 const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+const cancelEditButton = document.getElementById("cancelEditButton");
+const imageInput = productForm.elements.image;
+let editingProductId = null;
 
 function escapeHtml(value) {
     const element = document.createElement("span");
@@ -11,27 +15,51 @@ function escapeHtml(value) {
 
 // Fetch and display all perfumes
 async function loadProducts() {
-    const response = await fetch("/api/products");
-    const products = await response.json();
+    try {
+        const response = await fetch("/api/admin/products");
+        const products = await response.json();
+        if (!response.ok) throw new Error(products.message || "Unable to load products.");
 
-    productList.innerHTML = "";
+        productList.innerHTML = "";
 
-    products.forEach(product => {
-        productList.innerHTML += `
-            <tr class="border-b">
-                <td class="p-4">${product.name}</td>
-                <td class="p-4">${product.category}</td>
-                <td class="p-4">Rs. ${product.price}</td>
-                <td class="p-4">${product.stock}</td>
-                <td class="p-4">
-                    <button onclick="deleteProduct('${product._id}')"
-                        class="text-red-700 hover:underline">
-                        Delete
-                    </button>
-                </td>
-            </tr>
-        `;
-    });
+        if (products.length === 0) {
+            productList.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-500">No products found.</td></tr>`;
+            return;
+        }
+
+        products.forEach(product => {
+            const row = document.createElement("tr");
+            row.className = "border-b";
+
+            [product.name, product.category, `Rs. ${product.price}`, product.stock].forEach(value => {
+                const cell = document.createElement("td");
+                cell.className = "p-4";
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const actions = document.createElement("td");
+            actions.className = "p-4 flex gap-4";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "text-[#380202] hover:underline";
+            editButton.textContent = "Edit";
+            editButton.addEventListener("click", () => editProduct(product));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "text-red-700 hover:underline";
+            deleteButton.textContent = "Delete";
+            deleteButton.addEventListener("click", () => deleteProduct(product._id));
+
+            actions.append(editButton, deleteButton);
+            row.appendChild(actions);
+            productList.appendChild(row);
+        });
+    } catch (error) {
+        productList.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-700">${escapeHtml(error.message)}</td></tr>`;
+    }
 }
 
 async function loadFeedback() {
@@ -63,22 +91,55 @@ productForm.addEventListener("submit", async function(event) {
 
     const formData = new FormData(productForm);
 
-    const response = await fetch("/api/products", {
-        method: "POST",
-        body: formData
-    });
+    const method = editingProductId ? "PUT" : "POST";
+    const url = editingProductId
+        ? `/api/admin/products/${editingProductId}`
+        : "/api/admin/products";
 
-    if (response.ok) {
-        message.textContent = "Perfume added successfully.";
+    try {
+        const response = await fetch(url, {
+            method,
+            body: formData
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Unable to save product.");
+
         message.className = "mt-4 text-green-700";
-
-        productForm.reset();
-        loadProducts();
-    } else {
-        message.textContent = "Unable to add perfume.";
+        message.textContent = editingProductId
+            ? "Perfume updated successfully."
+            : "Perfume added successfully.";
+        resetProductForm();
+        await loadProducts();
+    } catch (error) {
         message.className = "mt-4 text-red-700";
+        message.textContent = error.message;
     }
 });
+
+function editProduct(product) {
+    editingProductId = product._id;
+    productForm.elements.name.value = product.name;
+    productForm.elements.category.value = product.category;
+    productForm.elements.price.value = product.price;
+    productForm.elements.stock.value = product.stock;
+    productForm.elements.size.value = product.size || "";
+    productForm.elements.description.value = product.description || "";
+    imageInput.required = false;
+    submitButton.textContent = "Update Perfume";
+    cancelEditButton.classList.remove("hidden");
+    message.textContent = "";
+    productForm.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetProductForm() {
+    editingProductId = null;
+    productForm.reset();
+    imageInput.required = true;
+    submitButton.textContent = "Add Perfume to Collection";
+    cancelEditButton.classList.add("hidden");
+}
+
+cancelEditButton.addEventListener("click", resetProductForm);
 
 // Delete a perfume
 async function deleteProduct(id) {
@@ -88,14 +149,16 @@ async function deleteProduct(id) {
         return;
     }
 
-    const response = await fetch("/api/products/" + id, {
-        method: "DELETE"
-    });
+    try {
+        const response = await fetch("/api/admin/products/" + id, {
+            method: "DELETE"
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Unable to delete perfume.");
 
-    if (response.ok) {
-        loadProducts();
-    } else {
-        alert("Unable to delete perfume.");
+        await loadProducts();
+    } catch (error) {
+        alert(error.message);
     }
 }
 

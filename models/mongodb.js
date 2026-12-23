@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 
 async function connectDB() {
     const uri = process.env.MONGODB_URI;
-
+//uniform resource identifier
     if (!uri) {
         throw new Error("MONGODB_URI is not configured");
     }

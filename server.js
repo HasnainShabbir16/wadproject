@@ -6,9 +6,9 @@ const productRoutes = require("./routes/productRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
-
+//middleware to parse incoming requests with JSON payloads and URL-encoded data, and to serve static files from the "public" and "views" directories
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true })); //middleware used to pares the incoming data submitted through forms
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(path.join(__dirname, "views")));
 
@@ -19,7 +19,7 @@ app.use("/api/admin", adminRoutes);
 app.use((req, res) => {
     res.status(404).sendFile(path.join(__dirname, "views", "404.html"));
 });
-
+//exrpress error handling middleware
 app.use((error, req, res, next) => {
     console.error(error);
     const status = error.status || 500;
